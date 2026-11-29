@@ -1017,6 +1017,11 @@ button:hover,button.sel{background:#3e4654;border-color:#ffd84a;color:#ffd84a}
     if(typeof sabotatoreAudio!=='undefined'){sabotatoreAudio.pause();sabotatoreAudio.currentTime=0;}
     document.getElementById('bg').style.display='none';
     document.getElementById('sky1Scene').style.display='block';
+    if(!audioMuted){
+      sky1EndingAudio.pause();
+      sky1EndingAudio.currentTime=0;
+      sky1EndingAudio.play().catch(function(e){ console.warn('Impossibile avviare la musica finale:',e); });
+    }
     document.getElementById('viabilitaScene').style.display='none';
     document.getElementById('fumaFumaOverlay').style.display='none';
     document.getElementById('goZaniniButton').style.display='none';
@@ -1720,8 +1725,10 @@ button:hover,button.sel{background:#3e4654;border-color:#ffd84a;color:#ffd84a}
       sabotatoreAudio.pause();
       fumaFumaAudio.pause();
       zaniniAudio.pause();
+      sky1EndingAudio.pause();
     }else{
-      if(scene === 'warehouse') warehouseAudio.play().catch(function(){});
+      if(scene === 'sky1') sky1EndingAudio.play().catch(function(){});
+      else if(scene === 'warehouse') warehouseAudio.play().catch(function(){});
       else if(scene === 'barrier') barrierAudio.play().catch(function(){});
       else if(scene === 'ocean3' && (document.getElementById('bg').getAttribute('src') || '').indexOf('ocean3_devastata') !== -1) sabotatoreAudio.play().catch(function(){});
       else if(scene === 'ocean3') ocean3Audio.play().catch(function(){});
@@ -1928,7 +1935,9 @@ button:hover,button.sel{background:#3e4654;border-color:#ffd84a;color:#ffd84a}
   document.getElementById('northAqua3').addEventListener('click', function(){chooseNorthRoom('AQUA 3');});
   document.getElementById('northAqua4').addEventListener('click', function(){chooseNorthRoom('AQUA 4');});
   document.getElementById('sky1BackToMap').addEventListener('click',function(){
-    // Fine dell'avventura: torna alla copertina e riavvia una nuova sessione di gioco.
+    // Fine dell'avventura: ferma la musica e torna alla copertina.
+    sky1EndingAudio.pause();
+    sky1EndingAudio.currentTime=0;
     window.location.href='./index.html';
   });
   document.getElementById('northSky1').addEventListener('click', function(){chooseNorthRoom('SKY 1');});
@@ -2425,6 +2434,13 @@ button:hover,button.sel{background:#3e4654;border-color:#ffd84a;color:#ffd84a}
       fumaFumaAudio.play().catch(function(error){ console.warn('Audio FUMA FUMA non avviato:', error); });
     }
   }, true);
+
+  // Colonna sonora della scena finale SKY 1: parte una sola volta e non va in loop.
+  const sky1EndingAudio = new Audio('./assets/SedutoInRivaAlFolsomEND.mp3?rev=1');
+  sky1EndingAudio.loop = false;
+  sky1EndingAudio.volume = 0.8;
+  sky1EndingAudio.preload = 'auto';
+  sky1EndingAudio.playsInline = true;
 
   // Musica lounge ambientale della Regia Gold.
   const loungeAudio = new Audio('https://raw.githubusercontent.com/Pilaf1986/mico-adventure/main/regia-gold-lounge-v2.mp3');
