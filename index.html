@@ -91,14 +91,7 @@ button:hover,button.sel{background:#3e4654;border-color:#ffd84a;color:#ffd84a}
 @media(max-width:600px){.northRoom{font-size:9px;padding:4px 5px}}
 
 #sky1Scene{position:absolute;inset:0;z-index:10018;display:none;overflow:hidden;font-family:monospace;color:#fff;background:#101b28 url("./assets/sky1.png?rev=1") center center / 100% 100% no-repeat;}
-#sky1Scene:before{content:"";position:absolute;inset:0 0 34%;background:repeating-linear-gradient(90deg,transparent 0 11%,rgba(170,205,225,.12) 11.2% 11.6%,transparent 11.8% 22%),linear-gradient(180deg,#243d52,#0d1724);border-bottom:10px solid #5b6670;clip-path:polygon(0 0,100% 0,88% 100%,12% 100%);}
-#sky1Scene .skyStage{position:absolute;left:17%;right:17%;bottom:26%;height:27%;background:linear-gradient(180deg,#38414b,#10151b);border:3px solid #73818c;box-shadow:0 0 35px #000;display:flex;align-items:center;justify-content:center;flex-direction:column;text-align:center;}
-#sky1Scene .skyScreen{width:72%;height:58%;background:linear-gradient(135deg,#152c42,#31516a);border:5px solid #151b21;box-shadow:0 0 16px #000;display:flex;align-items:center;justify-content:center;flex-direction:column;font-size:clamp(16px,3vw,36px);font-weight:bold;letter-spacing:.12em;color:#d7e9f5;text-shadow:2px 2px #000;}
-#sky1Scene .skyPodium{position:absolute;bottom:19%;left:45%;width:10%;height:12%;background:linear-gradient(90deg,#161c22,#46525a,#111820);border:2px solid #7c858c;clip-path:polygon(15% 0,85% 0,100% 100%,0 100%);}
-#sky1Scene .skyRows{position:absolute;left:4%;right:4%;bottom:2%;height:23%;display:flex;align-items:flex-end;justify-content:space-around;gap:2%;}
-#sky1Scene .skyRows span{display:block;width:12%;height:65%;border-radius:45% 45% 5% 5%;background:linear-gradient(90deg,#242b34,#59616a,#171d25);border-bottom:12px solid #111820;box-shadow:0 0 10px #000;}
-#sky1Scene .skyTitle{position:absolute;top:4%;left:4%;font-size:clamp(22px,4vw,46px);font-weight:bold;color:#f3d783;text-shadow:3px 3px #000;}
-#sky1Scene .skyBriefing{position:absolute;top:15%;left:4%;max-width:43%;padding:12px;background:rgba(0,0,0,.68);border-left:4px solid #e53935;line-height:1.5;font-size:clamp(11px,1.4vw,16px);}
+#sky1Scene #sky1BackToMap{position:absolute;right:2%;top:3%;z-index:4;background:rgba(25,30,45,.92);color:#fff;border:2px solid #ffd84a;padding:10px;font:bold 12px monospace;cursor:pointer;}
 #sky1Scene #sky1BackToMap{position:absolute;right:2%;top:3%;z-index:4;background:#252a34;color:#fff;border:2px solid #ffd84a;padding:10px;font:bold 12px monospace;cursor:pointer;}
 #viabilitaScene{position:absolute;inset:0;z-index:10019;display:none;overflow:hidden;font-family:monospace;background:#252a30 url("./assets/viabilita-scena6.png") center center / cover no-repeat;color:#fff}
 #viabilitaScene:before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,transparent 0 13%,rgba(10,18,24,.7) 13.2% 13.8%,transparent 14% 27%),linear-gradient(180deg,transparent 0 16%,rgba(7,12,18,.8) 16% 19%,transparent 19% 22%,rgba(0,0,0,.12) 22% 100%);pointer-events:none}
@@ -213,12 +206,7 @@ button:hover,button.sel{background:#3e4654;border-color:#ffd84a;color:#ffd84a}
       <button type="button" class="viaHot" id="viaBackBtn">↩ TORNA A OCEAN 3</button>
       <div id="viaDialogue"><span class="viaStatus">SCENA 6 — FUMA FUMA · VIABILITÀ</span><br>Paul e Andriu si godono una sigaretta sotto la copertura. I camion passano, il catering prepara le brioche e l'addetto alle pulizie continua il suo turno.</div>
     </div>
-    <div id="sky1Scene" aria-label="Nuova scena SKY 1">
-      <div class="skyTitle">SKY 1 · RIUNIONE TECNICA</div>
-      <div class="skyBriefing">🚨 ALLARME ROSSO<br>Frank ha convocato tutti dopo il sabotaggio di OCEAN 3. La riunione tecnica è iniziata: controlla la sala e ascolta le indicazioni.</div>
-      <div class="skyStage"><div class="skyScreen">SKY 1<small style="font-size:.38em;letter-spacing:.08em">TECHNICAL BRIEFING</small></div></div>
-      <div class="skyPodium"></div>
-      <div class="skyRows" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span></div>
+    <div id="sky1Scene" aria-label="Sala congressuale SKY 1">
       <button type="button" id="sky1BackToMap">📐 APRI PLANIMETRIA</button>
     </div>
     <div id="panicOverlay">
