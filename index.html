@@ -209,7 +209,7 @@ button:hover,button.sel{background:#3e4654;border-color:#ffd84a;color:#ffd84a}
       <div id="viaDialogue"><span class="viaStatus">SCENA 6 — FUMA FUMA · VIABILITÀ</span><br>Paul e Andriu si godono una sigaretta sotto la copertura. I camion passano, il catering prepara le brioche e l'addetto alle pulizie continua il suo turno.</div>
     </div>
     <div id="sky1Scene" aria-label="Sala congressuale SKY 1">
-      <button type="button" id="sky1BackToMap">📐 APRI PLANIMETRIA</button>
+      <button type="button" id="sky1BackToMap">↩ TORNA ALL’INIZIO</button>
     </div>
     <div id="panicOverlay">
       <div class="panicText">FIIIIIIIIIIII!</div>
@@ -1928,9 +1928,8 @@ button:hover,button.sel{background:#3e4654;border-color:#ffd84a;color:#ffd84a}
   document.getElementById('northAqua3').addEventListener('click', function(){chooseNorthRoom('AQUA 3');});
   document.getElementById('northAqua4').addEventListener('click', function(){chooseNorthRoom('AQUA 4');});
   document.getElementById('sky1BackToMap').addEventListener('click',function(){
-    document.getElementById('sky1Scene').style.display='none';
-    document.getElementById('bg').style.display='block';
-    openNorthPlanimetry();
+    // Fine dell'avventura: torna alla copertina e riavvia una nuova sessione di gioco.
+    window.location.href='./index.html';
   });
   document.getElementById('northSky1').addEventListener('click', function(){chooseNorthRoom('SKY 1');});
   document.getElementById('northSky2').addEventListener('click', function(){chooseNorthRoom('SKY 2');});
