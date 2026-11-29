@@ -1064,9 +1064,6 @@ button:hover,button.sel{background:#3e4654;border-color:#ffd84a;color:#ffd84a}
     if(typeof warehouseAudio !== 'undefined'){ warehouseAudio.pause(); warehouseAudio.currentTime=0; warehouseStarted=false; }
     if(typeof barrierAudio !== 'undefined'){ barrierAudio.pause(); barrierAudio.currentTime=0; barrierStarted=false; }
     if(typeof loungeAudio !== 'undefined'){ loungeAudio.pause(); loungeAudio.currentTime=0; loungeStarted=false; }
-    if(typeof ocean3Audio !== 'undefined' && !audioMuted){ ocean3Audio.currentTime=0; ocean3Audio.play().catch(function(){}); ocean3Started=true; }
-    document.getElementById('scene').classList.remove('ocean3-devastated');
-    document.getElementById('scene').classList.add('ocean3-clean');
     frankBriefingRunning=false;
     goWarehouse.style.display='none';
     goBarrier.style.display='none';
@@ -1074,7 +1071,44 @@ button:hover,button.sel{background:#3e4654;border-color:#ffd84a;color:#ffd84a}
     const bg=document.getElementById('bg');
     bg.onerror=null;
     bg.onload=null;
+    bg.style.display='block';
     bg.style.background='#fff';
+
+    // Dopo il sabotaggio OCEAN 3 deve restare devastata anche se si passa
+    // dal Magazzino e si rientra usando la planimetria.
+    if(ocean3Devastated){
+      document.getElementById('scene').classList.remove('ocean3-clean');
+      document.getElementById('scene').classList.add('ocean3-devastated');
+      bg.src='./assets/ocean3_devastata.png?rev=1';
+      document.getElementById('viabilitaScene').style.display='none';
+      document.getElementById('fumaFumaOverlay').style.display='none';
+      document.getElementById('sky1Scene').style.display='none';
+      document.getElementById('goZaniniButton').style.display='none';
+      document.getElementById('zaniniBackButton').style.display='none';
+      document.getElementById('smokeBreakButton').style.display='none';
+      document.querySelectorAll('.hot').forEach(function(h){
+        h.hidden=true;
+        h.style.setProperty('display','none','important');
+        h.style.setProperty('visibility','hidden','important');
+        h.style.setProperty('pointer-events','none','important');
+      });
+      ['paulHotspot','oceanChestHotspot','oceanChestOpen'].forEach(function(id){
+        const el=document.getElementById(id);
+        if(el){el.hidden=true;el.style.setProperty('display','none','important');el.style.setProperty('visibility','hidden','important');el.style.setProperty('pointer-events','none','important');}
+      });
+      configureDecagaloHotspot();
+      if(typeof sabotatoreAudio!=='undefined' && !audioMuted){
+        sabotatoreAudio.currentTime=0;
+        sabotatoreAudio.play().catch(function(){});
+      }
+      if(typeof ocean3Audio!=='undefined'){ocean3Audio.pause();ocean3Audio.currentTime=0;ocean3Started=false;}
+      say('🚨 OCEAN 3 è ancora devastata. Il sabotaggio è avvenuto: devi proseguire con l’allarme di Frank.');
+      return;
+    }
+
+    if(typeof ocean3Audio !== 'undefined' && !audioMuted){ ocean3Audio.currentTime=0; ocean3Audio.play().catch(function(){}); ocean3Started=true; }
+    document.getElementById('scene').classList.remove('ocean3-devastated');
+    document.getElementById('scene').classList.add('ocean3-clean');
     const ocean3Background = (ocean3Assembled || fumaFumaReturned || ocean3ReadyForEvent) ? './assets/ocean3-allestita.png' : './assets/ocean3-scena5.png?rev=2';
     bg.src=ocean3Background;
     bg.onerror=function(){
