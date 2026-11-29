@@ -90,7 +90,7 @@ button:hover,button.sel{background:#3e4654;border-color:#ffd84a;color:#ffd84a}
 #northMeeting{right:3%;top:35%}#northSuites{left:5%;bottom:12%}#northBlue{left:62%;top:55%}
 @media(max-width:600px){.northRoom{font-size:9px;padding:4px 5px}}
 
-#sky1Scene{position:absolute;inset:0;z-index:10018;display:none;overflow:hidden;background:#101b28 url("./assets/sky1.png?rev=2") center center / 100% 100% no-repeat!important;color:#fff;}
+#sky1Scene{position:absolute;inset:0;z-index:10018;display:none;overflow:hidden;background:#101b28 url("./assets/sky1.png?rev=4") center center / 100% 100% no-repeat!important;color:#fff;}
 /* SKY 1 è una singola immagine di sfondo: nessun vecchio elemento vettoriale deve restare visibile. */
 #sky1Scene:before,#sky1Scene:after{content:none!important;display:none!important;}
 #sky1Scene>*:not(#sky1BackToMap){display:none!important;visibility:hidden!important;}
@@ -999,31 +999,6 @@ button:hover,button.sel{background:#3e4654;border-color:#ffd84a;color:#ffd84a}
     say('📐 PLANIMETRIA NORD — Destinazione selezionata: ' + room + '.');
   }
 
-  function showSky1ImageOverlay(){
-    // SKY 1 viene mostrata fuori dal contenitore di gioco, così nessun vecchio layer può sovrapporsi.
-    const previous=document.getElementById('sky1ImageOverlay');
-    if(previous) previous.remove();
-    const overlay=document.createElement('div');
-    overlay.id='sky1ImageOverlay';
-    overlay.style.cssText='position:fixed!important;inset:0!important;width:100vw!important;height:100vh!important;z-index:2147483647!important;background:#101b28!important;overflow:hidden!important;margin:0!important;padding:0!important;';
-    const image=document.createElement('img');
-    image.src='./assets/sky1.png?rev=3';
-    image.alt='Sala congressuale SKY 1';
-    image.style.cssText='position:absolute!important;inset:0!important;width:100%!important;height:100%!important;max-width:none!important;max-height:none!important;object-fit:fill!important;display:block!important;margin:0!important;padding:0!important;border:0!important;z-index:1!important;';
-    const back=document.createElement('button');
-    back.type='button';
-    back.textContent='📐 APRI PLANIMETRIA';
-    back.style.cssText='position:absolute!important;right:2%!important;top:3%!important;z-index:2!important;background:rgba(25,30,45,.94)!important;color:#fff!important;border:2px solid #ffd84a!important;padding:10px!important;font:bold 12px monospace!important;cursor:pointer!important;';
-    back.addEventListener('click',function(){
-      overlay.remove();
-      document.getElementById('bg').style.display='block';
-      openNorthPlanimetry();
-    });
-    overlay.appendChild(image);
-    overlay.appendChild(back);
-    document.body.appendChild(overlay);
-  }
-
   function enterSky1(){
     if(!inventory.some(function(item){ return String(item).trim().toUpperCase() === 'DECAGALO'; })){
       closeNorthPlanimetry();
@@ -1041,8 +1016,7 @@ button:hover,button.sel{background:#3e4654;border-color:#ffd84a;color:#ffd84a}
     if(typeof ocean3Audio!=='undefined'){ocean3Audio.pause();ocean3Audio.currentTime=0;ocean3Started=false;}
     if(typeof sabotatoreAudio!=='undefined'){sabotatoreAudio.pause();sabotatoreAudio.currentTime=0;}
     document.getElementById('bg').style.display='none';
-    document.getElementById('sky1Scene').style.display='none';
-    showSky1ImageOverlay();
+    document.getElementById('sky1Scene').style.display='block';
     document.getElementById('viabilitaScene').style.display='none';
     document.getElementById('fumaFumaOverlay').style.display='none';
     document.getElementById('goZaniniButton').style.display='none';
@@ -1954,8 +1928,6 @@ button:hover,button.sel{background:#3e4654;border-color:#ffd84a;color:#ffd84a}
   document.getElementById('northAqua3').addEventListener('click', function(){chooseNorthRoom('AQUA 3');});
   document.getElementById('northAqua4').addEventListener('click', function(){chooseNorthRoom('AQUA 4');});
   document.getElementById('sky1BackToMap').addEventListener('click',function(){
-    const overlay=document.getElementById('sky1ImageOverlay');
-    if(overlay) overlay.remove();
     document.getElementById('sky1Scene').style.display='none';
     document.getElementById('bg').style.display='block';
     openNorthPlanimetry();
